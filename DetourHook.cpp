@@ -278,7 +278,7 @@ void DelayedHookEngine(void)
 {
 	DWORD OldCallFunction;
 	bool bStatus;
-
+	return;
 	if (!dNWindow) {
 		dNWindow = GetModuleHandleA("nwindow.dll");
 		if (dNWindow) {
@@ -311,7 +311,7 @@ void HookEngine(void)
 	Log("HMODULE dCore    = 0x%08x", dCore);
 	Log("HMODULE dEngine  = 0x%08x", dEngine);
 
-	pReal_UNetworkHandlerMTL = (UNetworkHandlerMTL_typedef)CDetour::GetProcAddress(dEngine, "?MTL@UNetworkHandler@@UAEXPAVAActor@@VFVector@@10H@Z");
+	pReal_UNetworkHandlerMTL = (UNetworkHandlerMTL_typedef)CDetour::GetProcAddress(dEngine, "?MTL@UNetworkHandler@@UAEXPAVAActor@@VFVector@@10HHH@Z");
 
 	OldCallFunction = (DWORD)GetProcAddress(dEngine, "??0User@@QAE@XZ");
 	Log("User::User detour %08x", OldCallFunction);

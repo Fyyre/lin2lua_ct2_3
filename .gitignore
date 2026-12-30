@@ -30,3 +30,12 @@
 *.exe
 *.out
 *.app
+*.ipch
+*.db
+*.tlog
+*.pdb
+*.recipe
+*.log
+*.command
+/Release
+/.vs
